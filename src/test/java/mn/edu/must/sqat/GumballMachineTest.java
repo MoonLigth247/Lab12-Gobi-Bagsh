@@ -142,4 +142,14 @@ class GumballMachineTest {
         assertEquals(GumballMachine.State.SOLD_OUT, m.getState());
         assertEquals(0, m.getGumballs());
     }
+    // === D1: Регресс тест — сөрөг жишээг энгийн JUnit тест болгов ===
+    @Test
+    void regression_counterexample_insertCoin_turnCrank_leavesHasCoinTrue() {
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        m.turnCrank();
+        assertEquals(GumballMachine.State.SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertFalse(m.hasCoin(), "I3 зөрчигдсөн: SOLD_OUT үед hasCoin=false байх ёстой");
+    }
 }

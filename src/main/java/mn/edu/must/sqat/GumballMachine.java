@@ -64,6 +64,7 @@ public class GumballMachine {
             hasCoin = false;
             state = State.IDLE;
         } else {
+            hasCoin = false;   // D2 засвар: SOLD_OUT-д ч hasCoin=false
             state = State.SOLD_OUT;
         }
         return true;
